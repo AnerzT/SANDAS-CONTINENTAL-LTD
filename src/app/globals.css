@@ -13,7 +13,8 @@
     color-scheme: dark;
     --background: 211.2 53.191% 9.216%;
     --foreground: 210 30% 96%;
-    --card: 210.968 50.82% 11.961%;
+    --surface: 210.968 50.82% 11.961%;
+    --card: 210.811 49.333% 14.706%;
     --card-foreground: 210 30% 96%;
     --primary: 156.316 47.899% 53.333%;
     --primary-foreground: 211.2 53.191% 9.216%;
@@ -29,10 +30,53 @@
     --input: 211 30% 23%;
     --ring: 156.316 47.899% 53.333%;
     --radius: 0.25rem;
+    --container-width: 80rem;
+    --container-gutter: 1.5rem;
+    --grid-gap: 1rem;
+    --space-section: 5rem;
+    --space-section-large: 6rem;
+    --type-display: clamp(3.5rem, 6.7vw, 6rem);
+    --type-section: clamp(2.5rem, 4vw, 3.5rem);
+    --type-card: clamp(1.875rem, 2.5vw, 2.25rem);
+    --shadow-card: 0 12px 32px rgb(3 10 18 / 0.16);
+    --shadow-glow:
+      0 12px 36px rgb(3 10 18 / 0.22), 0 0 24px rgb(79 193 148 / 0.09);
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --container-gutter: 2rem;
+      --grid-gap: 1.5rem;
+      --space-section: 6rem;
+      --space-section-large: 7rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --container-gutter: 3rem;
+      --grid-gap: 2rem;
+    }
   }
 
   * {
     @apply border-border;
+  }
+
+  @layer components {
+    .site-container {
+      width: 100%;
+      max-width: var(--container-width);
+      margin-inline: auto;
+      padding-inline: var(--container-gutter);
+    }
+
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--grid-gap);
+      row-gap: 2rem;
+    }
   }
 
   html {

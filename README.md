@@ -48,3 +48,5 @@ Tailwind and shadcn/ui foundations use CSS variables for the dark palette.
 Inter and Instrument Serif are self-hosted through Fontsource. MDX is configured
 for future editorial pages. Framer Motion is available for motion, with reduced
 motion respected on the homepage. No database or application backend is included.
+See [the design system](docs/DESIGN_SYSTEM.md) for visual tokens and component
+usage.

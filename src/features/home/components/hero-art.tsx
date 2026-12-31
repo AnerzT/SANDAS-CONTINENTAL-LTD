@@ -8,7 +8,7 @@ export function HeroArt() {
   return (
     <div
       aria-hidden="true"
-      className="relative flex min-h-[310px] items-center justify-center overflow-hidden border border-white/10 bg-[#0F1E2E] sm:min-h-[430px] lg:min-h-[510px]"
+      className="relative flex min-h-[310px] items-center justify-center overflow-hidden border border-white/10 bg-surface sm:min-h-[430px] lg:min-h-[510px]"
     >
       <div className="absolute inset-0 bg-[linear-gradient(rgba(148,163,184,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.07)_1px,transparent_1px)] bg-[size:48px_48px]" />
       <div className="absolute left-6 top-6 flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground sm:left-8 sm:top-8">
