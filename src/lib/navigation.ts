@@ -11,4 +11,6 @@ export const navigationItems = [
 export const supportingNavigationItems = [
   { label: "Careers", href: "/careers" },
   { label: "Life at Sandas", href: "/life" },
+  { label: "Impact", href: "/impact" },
+  { label: "Investors", href: "/investors" },
 ] as const;

@@ -4,7 +4,7 @@ import { site } from "@content/site";
 import { CopyrightYear } from "@/components/shell/copyright-year";
 import { Container, EditorialGrid } from "@/components/ui/container";
 import { getVerifiedRc } from "@/lib/company";
-import { navigationItems } from "@/lib/navigation";
+import { navigationItems, supportingNavigationItems } from "@/lib/navigation";
 
 const linkStyle = "transition-colors hover:text-primary";
 
@@ -32,13 +32,15 @@ export function SiteFooter() {
             </h2>
             <nav aria-label="Sitemap" className="mt-5">
               <ul className="space-y-3 text-sm text-muted-foreground">
-                {navigationItems.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className={linkStyle}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
+                {[...navigationItems, ...supportingNavigationItems].map(
+                  (item) => (
+                    <li key={item.href}>
+                      <Link href={item.href} className={linkStyle}>
+                        {item.label}
+                      </Link>
+                    </li>
+                  ),
+                )}
               </ul>
             </nav>
           </div>

@@ -148,13 +148,13 @@ their raw body as HTML; those paths do not provide this safety boundary.
 Tailwind and shadcn/ui foundations use CSS variables for the dark palette.
 Inter and Instrument Serif are self-hosted through Fontsource. MDX is configured
 for future editorial pages. Framer Motion is available for motion, with reduced
-motion respected on the homepage. No database or application backend is included.
+motion respected on the homepage. No database is included.
 See [the design system](docs/DESIGN_SYSTEM.md) for visual tokens and component
 usage.
 
-The shared navigation lives in `src/lib/navigation.ts`. The `/about`, `/products`
-and `/founder` routes have dedicated pages; the remaining navigation routes and
-the `/careers` and `/life` links use minimal placeholder pages in
+The shared navigation lives in `src/lib/navigation.ts`. The `/about`, `/products`,
+`/founder`, `/life`, `/impact`, `/investors` and `/contact` routes have dedicated pages;
+the remaining navigation routes and the `/careers` link use minimal placeholder pages in
 `src/app/[section]`. Corporate social profiles
 remain empty until confirmed. The footer displays an RC number only when it is
 present and its `company-registration` compliance badge is verified.
@@ -165,6 +165,36 @@ are discovered from `content/team/*.mdx`; the directory may be empty. Each file
 must match `teamSchema`, including a slug matching its filename, nullable
 portrait fields and a `socialLinks` array. With no profiles, the page presents
 the founder-led organization without inventing employees.
+
+The investor inquiry form posts to the Node.js route
+`/api/investor-inquiries`, which validates the request and sends it through
+SMTP to the corporate email in `content/site.ts` with the subject
+`Investor Inquiry`. Configure the server-only `SMTP_HOST`, `SMTP_PORT`,
+`SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD` and `SMTP_FROM_EMAIL` variables
+shown in `.env.example`. The sender address must be authorized by your SMTP
+provider; for Gmail this may require an app password. Use implicit TLS with
+`SMTP_SECURE=true`, or STARTTLS with `SMTP_SECURE=false` (TLS is required).
+Delivery is unavailable until these settings are configured, and the form
+reports failures with a direct-email alternative. SMTP acceptance is not
+confirmation of final delivery. Configure rate limiting for the public inquiry
+route at the deployment edge, and do not deploy it as a static export.
+
+The corporate contact form posts to `/api/contact`, accepts only the listed
+corporate categories and always sends through the same SMTP configuration to
+the corporate email in `content/site.ts`. FuelIQ NG product support is directed
+to its separate contacts, not the corporate form. Configure
+`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` and a unique random
+`CONTACT_RATE_LIMIT_SECRET` of at least 32 characters as server-only variables
+on Vercel. Generate a secret locally, for example with `openssl rand -base64 32`;
+do not commit it. The shared Upstash limiter uses a five-request, 15-minute
+sliding-window approximation per Vercel-provided client IP. IPs are keyed with the
+secret before they are stored; raw IP addresses are not sent to Upstash. The
+route fails closed if the shared store, secret or trusted Vercel IP is
+unavailable. It therefore requires Vercel and the configured services even in
+preview; local requests without them receive an explicit unavailable response.
+Deployments behind an additional proxy must ensure Vercel receives the actual
+client IP using its supported trusted-proxy configuration. The separate
+investor-inquiry route still needs its own deployment-edge rate limiting.
 
 The founder page reads its biography, quotation, portrait, optional video and
 other editorial details exclusively from `content/founder.ts`. The current

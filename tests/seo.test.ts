@@ -40,6 +40,9 @@ test("sitemap uses discovered products and supports discovered editorial content
   );
   const actualUrls = (await sitemap()).map((entry) => entry.url);
   assert.ok(actualUrls.includes(site.website + "/"));
+  for (const route of ["/life", "/impact", "/investors"]) {
+    assert.ok(actualUrls.includes(site.website + route));
+  }
   for (const product of products) {
     assert.ok(
       actualUrls.includes(`${site.website}/products/${product.data.slug}`),

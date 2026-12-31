@@ -50,11 +50,12 @@ test("about presents provisional details and a founder-led empty team", () => {
   assert.match(html, /href="\/life"/);
 });
 
-test("careers and life resolve as placeholders without capturing about", async () => {
+test("careers resolves as a placeholder without capturing dedicated pages", async () => {
   const params = generateStaticParams();
   assert.ok(params.some(({ section }) => section === "careers"));
-  assert.ok(params.some(({ section }) => section === "life"));
-  assert.ok(!params.some(({ section }) => section === "about"));
+  for (const section of ["about", "life", "impact", "investors", "contact"]) {
+    assert.ok(!params.some((entry) => entry.section === section));
+  }
   const page = await PlaceholderPage({
     params: Promise.resolve({ section: "careers" }),
   });
