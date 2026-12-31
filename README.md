@@ -70,6 +70,33 @@ Market fallback values are unknown until a source and as-of timestamp are
 supplied. Import `marketPulseFallback` from `content/market-pulse.ts` for typed,
 validated access; validation cannot independently verify a source.
 
+## Market Pulse
+
+FuelIQ NG and Market Pulse are coming soon. The ticker shows unavailable values
+and does not make API requests while `site.flagship.status` is not `live`.
+Update both the flagship status in `content/site.ts` and the FuelIQ product
+frontmatter when the product actually launches.
+
+For launch, set `FUELIQ_API_URL` to the complete public market endpoint.
+`NEXT_PUBLIC_FUELIQ_API_URL` is supported only as a compatibility fallback when
+the server variable is unset. `NEXT_PUBLIC_` values are public: never put API
+keys or credentials in either URL. Requests are server-side, time out after five
+seconds and use Next.js 15-minute revalidation.
+
+The FuelIQ endpoint and response contract have not yet been provided. The
+current adapter assumes a JSON object keyed by `brent`, `wti`, `bonnyLight`,
+`officialUsdNgn`, `parallelUsdNgn` and `dangotePms`. Each quote contains
+`value`, `unit`, `asOf` (ISO 8601 with timezone), `source` and optional
+`changePercent`. Units must match `content/market-pulse-fallback.json`;
+`changePercent` is a supplied percentage change, not a calculated value.
+Unavailable quotes use null for value, timestamp and source. Confirm and adapt
+this contract against the real public API before enabling the feature.
+
+Invalid responses, request failures or timeouts use the validated static
+fallback; missing or unavailable instruments use their individual fallback.
+Quotes older than 30 minutes are labelled stale. No fallback prices, timestamps
+or changes are supplied by default.
+
 ## MDX content
 
 Product entries are discovered from `content/products/*.mdx` by the server-only

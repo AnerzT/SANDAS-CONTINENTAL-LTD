@@ -129,6 +129,7 @@ export const siteSchema = z
       .object({
         slug: slugSchema,
         name: text,
+        status: z.enum(["live", "in_development", "coming_soon"]),
         website: webUrl,
         description: text,
         contact: z

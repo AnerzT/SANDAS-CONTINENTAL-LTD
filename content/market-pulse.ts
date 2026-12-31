@@ -9,13 +9,17 @@ const instrumentSchema = z
     value: z.number().positive().finite().nullable(),
     asOf: z.string().datetime({ offset: true }).nullable(),
     source: z.string().trim().min(1).nullable(),
+    changePercent: z.number().finite().nullable(),
   })
   .strict()
   .refine(
-    ({ value, asOf, source }) =>
-      (value === null && asOf === null && source === null) ||
+    ({ value, asOf, source, changePercent }) =>
+      (value === null &&
+        asOf === null &&
+        source === null &&
+        changePercent === null) ||
       (value !== null && asOf !== null && source !== null),
-    "A value requires an as-of timestamp and source; otherwise all three must be null.",
+    "A value requires an as-of timestamp and source; unavailable values cannot have a timestamp, source or change.",
   );
 
 export const marketPulseFallbackSchema = z

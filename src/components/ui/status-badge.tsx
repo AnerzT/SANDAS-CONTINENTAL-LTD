@@ -10,6 +10,7 @@ const statusBadgeVariants = cva(
       status: {
         available: "border-primary/40 bg-primary/10 text-primary",
         "in-development": "border-border bg-surface text-foreground",
+        "coming-soon": "border-primary/40 bg-primary/10 text-primary",
         planned: "border-border bg-transparent text-muted-foreground",
       },
     },
@@ -19,11 +20,12 @@ const statusBadgeVariants = cva(
   },
 );
 
-type ProductStatus = "available" | "in-development" | "planned";
+type ProductStatus = "available" | "in-development" | "coming-soon" | "planned";
 
 const statusLabels: Record<ProductStatus, string> = {
   available: "Available",
   "in-development": "In development",
+  "coming-soon": "Coming soon",
   planned: "Planned",
 };
 

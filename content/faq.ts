@@ -8,7 +8,7 @@ export const faq = [
   },
   {
     question: `What is ${site.flagship.name}?`,
-    answer: `${site.flagship.name} is ${site.flagship.description}. Learn more at ${site.flagship.website}.`,
+    answer: `${site.flagship.name} ${site.flagship.status === "live" ? "is" : "is being developed as"} ${site.flagship.description}. Learn more on our products page.`,
   },
   {
     question: "How can I contact the company?",

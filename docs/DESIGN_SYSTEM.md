@@ -90,7 +90,7 @@ import { StatusBadge } from "@/components/ui/status-badge";
 an anchor for navigation. Native `disabled` is for buttons; do not use it to
 disable a link. Interactive elements retain visible emerald keyboard focus.
 `SectionHeading` defaults to an `h2`; use `headingAs="h3"` when appropriate.
-`StatusBadge` requires `available`, `in-development` or `planned` and always
+`StatusBadge` requires `available`, `in-development`, `coming-soon` or `planned` and always
 renders a text label, so meaning does not depend on color. Only show a status
 when it is factually confirmed; the example is not a product announcement.
 

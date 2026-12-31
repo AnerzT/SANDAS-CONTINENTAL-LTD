@@ -35,7 +35,7 @@ test("both products are discovered, validated and sorted by featured status", as
   const example = products.find(({ data }) => data.slug === "example-product");
   assert.ok(fuelIq);
   assert.ok(example);
-  assert.equal(fuelIq.data.status, "live");
+  assert.equal(fuelIq.data.status, site.flagship.status);
   assert.equal(fuelIq.data.featured, true);
   assert.equal(fuelIq.data.slug, site.flagship.slug);
   assert.equal(fuelIq.data.name, site.flagship.name);
@@ -64,7 +64,7 @@ test("frontmatter errors identify the file and failing field", async () => {
   assert.throws(
     () =>
       parseMdx(
-        source.replace("status: live", "status: invalid"),
+        source.replace("status: coming_soon", "status: invalid"),
         productSchema,
         "bad.mdx",
       ),

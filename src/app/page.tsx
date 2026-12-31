@@ -7,6 +7,7 @@ import { Container, EditorialGrid } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { HomeHero } from "@/features/home/components/hero";
+import { MarketPulse } from "@/features/market-pulse/components/market-pulse";
 
 const divisions = [
   {
@@ -31,6 +32,7 @@ export default function Home() {
   return (
     <>
       <HomeHero />
+      <MarketPulse />
 
       <section
         id="divisions"

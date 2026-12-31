@@ -91,9 +91,12 @@ export function SiteFooter() {
             {site.legalName}
           </p>
           <p>
-            <a href={site.flagship.website} className={linkStyle}>
+            <Link
+              href={`/products/${site.flagship.slug}`}
+              className={linkStyle}
+            >
               {site.flagship.name}
-            </a>{" "}
+            </Link>{" "}
             is a product of {site.legalName}
           </p>
         </div>

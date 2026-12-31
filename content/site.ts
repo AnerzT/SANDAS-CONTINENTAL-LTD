@@ -13,6 +13,8 @@ export type ComplianceBadge =
       evidenceUrl: string;
     };
 
+export type FlagshipStatus = "live" | "in_development" | "coming_soon";
+
 export const site = {
   legalName: "Sandas Continental Ltd",
   displayName: "Sandas Continental",
@@ -52,8 +54,9 @@ export const site = {
   flagship: {
     slug: "fueliq-ng",
     name: "FuelIQ NG",
+    status: "coming_soon" as FlagshipStatus,
     website: "https://fueliq.ng",
-    description: "Nigeria's Live Fuel Intelligence & Market Network",
+    description: "Nigeria's Fuel Intelligence & Market Network",
     contact: {
       support: "support@fueliq.ng",
       sales: "sales@fueliq.ng",

@@ -41,7 +41,7 @@ export function HomeHero() {
                 </Link>
               </Button>
             </div>
-            <div className="mt-14 border-t border-white/10 pt-6 sm:mt-16">
+            <div className="mt-14 flex flex-wrap items-center gap-3 border-t border-white/10 pt-6 sm:mt-16">
               <Link
                 href={`/products/${site.flagship.slug}`}
                 className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border border-primary/30 bg-surface px-3 py-2 text-xs transition-colors hover:border-primary hover:text-primary motion-reduce:transition-none sm:gap-3 sm:px-4 sm:text-sm"
@@ -57,6 +57,11 @@ export function HomeHero() {
                 <span className="font-medium">{site.flagship.name}</span>
                 <ArrowUpRight aria-hidden="true" size={15} />
               </Link>
+              {site.flagship.status !== "live" && (
+                <span className="text-xs text-muted-foreground">
+                  Coming soon
+                </span>
+              )}
             </div>
           </div>
         </EditorialGrid>

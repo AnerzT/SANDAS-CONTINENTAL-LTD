@@ -28,5 +28,5 @@ export const brand = {
         "Approach relationships, resources and the systems entrusted to us with care and a long-term perspective.",
     },
   ],
-  boilerplate: `${site.legalName} is a Nigerian energy and industrial technology company focused on petroleum product supply and the development of digital and cybersecurity capabilities for industrial operators. Its flagship, ${site.flagship.name}, is ${site.flagship.description}.`,
+  boilerplate: `${site.legalName} is a Nigerian energy and industrial technology company focused on petroleum product supply and the development of digital and cybersecurity capabilities for industrial operators. Its flagship, ${site.flagship.name}, ${site.flagship.status === "live" ? "is" : "is being developed as"} ${site.flagship.description}.`,
 } as const;
