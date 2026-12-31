@@ -7,3 +7,8 @@ export const navigationItems = [
   { label: "Trust", href: "/trust" },
   { label: "Contact", href: "/contact" },
 ] as const;
+
+export const supportingNavigationItems = [
+  { label: "Careers", href: "/careers" },
+  { label: "Life at Sandas", href: "/life" },
+] as const;

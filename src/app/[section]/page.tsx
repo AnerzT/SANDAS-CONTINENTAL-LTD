@@ -4,20 +4,24 @@ import { site } from "@content/site";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { navigationItems } from "@/lib/navigation";
+import { navigationItems, supportingNavigationItems } from "@/lib/navigation";
 import { createMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
+const placeholderItems = [
+  ...navigationItems,
+  ...supportingNavigationItems,
+].filter(
+  (item) =>
+    item.href !== "/" &&
+    item.href !== "/about" &&
+    item.href !== "/products" &&
+    item.href !== "/founder",
+);
+
 export function generateStaticParams() {
-  return navigationItems
-    .filter(
-      (item) =>
-        item.href !== "/" &&
-        item.href !== "/products" &&
-        item.href !== "/founder",
-    )
-    .map((item) => ({ section: item.href.slice(1) }));
+  return placeholderItems.map((item) => ({ section: item.href.slice(1) }));
 }
 
 export async function generateMetadata({
@@ -26,9 +30,7 @@ export async function generateMetadata({
   params: Promise<{ section: string }>;
 }) {
   const { section } = await params;
-  const item = navigationItems.find(
-    (entry) => entry.href !== "/" && entry.href === `/${section}`,
-  );
+  const item = placeholderItems.find((entry) => entry.href === `/${section}`);
   if (!item) notFound();
   return createMetadata({ path: item.href, title: item.label });
 }
@@ -39,9 +41,7 @@ export default async function SectionPage({
   params: Promise<{ section: string }>;
 }) {
   const { section } = await params;
-  const item = navigationItems.find(
-    (entry) => entry.href !== "/" && entry.href === `/${section}`,
-  );
+  const item = placeholderItems.find((entry) => entry.href === `/${section}`);
   if (!item) notFound();
 
   return (

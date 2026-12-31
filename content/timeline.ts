@@ -1,23 +1,11 @@
+import { site } from "./site";
+
 export const timeline = [
   {
-    date: null,
+    date: site.registration.incorporatedOn,
     status: "provisional",
-    title: "Company beginnings",
+    title: "Incorporation recorded",
     description:
-      "Provisional placeholder: the company's founding date and early milestones have not been supplied.",
-  },
-  {
-    date: null,
-    status: "provisional",
-    title: "Energy and technology",
-    description:
-      "Provisional placeholder: dates and milestones for the company's areas of work are awaiting confirmation.",
-  },
-  {
-    date: null,
-    status: "provisional",
-    title: "Flagship development",
-    description:
-      "Provisional placeholder: the timeline for the flagship has not been supplied.",
+      "The supplied certificate records the company's incorporation as a private company limited by shares. Independent registry verification is pending.",
   },
 ] as const;

@@ -130,7 +130,11 @@ test("metadata, robots and manifest use the corporate origin", () => {
   assert.ok(metadata.twitter && "card" in metadata.twitter);
   assert.equal(metadata.twitter.card, "summary_large_image");
   assert.equal(robots().sitemap, `${site.website}/sitemap.xml`);
-  assert.equal(manifest().icons?.[0].src, site.logo.src);
+  assert.deepEqual(manifest().icons?.[0], {
+    src: site.logo.src,
+    sizes: "any",
+    type: "image/svg+xml",
+  });
   assert.throws(() => canonicalUrl("//example.com"));
   assert.throws(() => canonicalUrl("/about?tracking=1"));
 });

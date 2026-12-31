@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { canonicalUrl } from "@/lib/seo";
-import { navigationItems } from "@/lib/navigation";
+import { navigationItems, supportingNavigationItems } from "@/lib/navigation";
 
 interface SitemapContent {
   products: readonly { data: { slug: string } }[];
@@ -16,6 +16,9 @@ export function buildSitemap({
 }: SitemapContent): MetadataRoute.Sitemap {
   return [
     ...navigationItems.map(({ href }) => ({ url: canonicalUrl(href) })),
+    ...supportingNavigationItems.map(({ href }) => ({
+      url: canonicalUrl(href),
+    })),
     ...products.map(({ data }) => ({
       url: canonicalUrl(`/products/${data.slug}`),
     })),

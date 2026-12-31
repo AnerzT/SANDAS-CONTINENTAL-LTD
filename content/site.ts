@@ -25,7 +25,7 @@ export const site = {
   website: "https://sandascontinental.com",
   logo: {
     src: "/brand/sandas-mark.svg",
-    alt: "Sandas Continental mark",
+    alt: "Sandas Continental Ltd logo",
   },
   contact: {
     email: "sandascontinental@gmail.com",
@@ -33,15 +33,18 @@ export const site = {
     location: "Lagos, Nigeria",
   },
   registration: {
-    rc: null as string | null,
+    rc: "9426629" as string | null,
     tin: null as string | null,
+    incorporatedOn: "2026-03-18" as string | null,
+    companyType: "Private company limited by shares" as string | null,
   },
   complianceBadges: [
     {
       id: "company-registration",
-      label: "Company registration",
-      status: "informational",
-      description: "RC number not supplied.",
+      label: "Company registration verification",
+      status: "pending",
+      description:
+        "An incorporation certificate has been supplied; independent registry verification is pending.",
     },
     {
       id: "tax-identification",

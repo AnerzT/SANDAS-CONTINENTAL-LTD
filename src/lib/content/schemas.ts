@@ -121,7 +121,12 @@ export const siteSchema = z
       .object({ email: z.string().email(), phone: text, location: text })
       .strict(),
     registration: z
-      .object({ rc: text.nullable(), tin: text.nullable() })
+      .object({
+        rc: text.nullable(),
+        tin: text.nullable(),
+        incorporatedOn: date.nullable(),
+        companyType: text.nullable(),
+      })
       .strict(),
     complianceBadges: z.array(complianceBadgeSchema),
     socialLinks: z.array(socialLinkSchema),

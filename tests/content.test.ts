@@ -11,6 +11,7 @@ import { timeline } from "../content/timeline";
 import { parseMdx, readMdxCollection } from "../src/lib/content/mdx";
 import { getProductBySlug, getProducts } from "../src/lib/content/products";
 import { renderSafeMdx } from "../src/lib/content/render-mdx";
+import { getTeam } from "../src/lib/content/team";
 import {
   brandSchema,
   faqSchema,
@@ -97,6 +98,29 @@ test("frontmatter errors identify the file and failing field", async () => {
     (error: Error) =>
       error.message.includes("example-product.mdx") &&
       error.message.includes("fueliq-ng.mdx"),
+  );
+});
+
+test("team discovery validates populated and empty collections", async () => {
+  const team = await readMdxCollection(
+    path.join(process.cwd(), "tests/fixtures/team"),
+    teamSchema,
+  );
+  assert.equal(team.length, 1);
+  assert.equal(team[0].data.name, "Example Leader");
+  assert.deepEqual(
+    await getTeam(),
+    await readMdxCollection(
+      path.join(process.cwd(), "content/team"),
+      teamSchema,
+    ),
+  );
+  assert.deepEqual(
+    await readMdxCollection(
+      path.join(process.cwd(), "tests/fixtures/empty-team"),
+      teamSchema,
+    ),
+    [],
   );
 });
 

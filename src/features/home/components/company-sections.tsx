@@ -14,7 +14,7 @@ const focusAreas = [
   {
     title: "Energy and fuel markets",
     description:
-      "Petroleum product supply and information for the people navigating Nigeria's energy economy.",
+      "Information and discovery tools for the people navigating Nigeria's energy economy.",
   },
   {
     title: "Industrial operations",
@@ -38,7 +38,7 @@ export function PositioningStrip() {
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <Eyebrow>Energy / Technology / Industry</Eyebrow>
           <p className="max-w-2xl text-sm leading-7 text-muted-foreground">
-            Connecting an understanding of energy supply with a commitment to
+            Connecting an understanding of energy markets with a commitment to
             useful information and practical technology.
           </p>
         </div>

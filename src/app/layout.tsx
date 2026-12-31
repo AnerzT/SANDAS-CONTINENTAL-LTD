@@ -12,6 +12,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   ...createMetadata(),
   metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL ?? site.website),
+  icons: {
+    icon: [{ url: site.logo.src, type: "image/svg+xml", sizes: "any" }],
+  },
 };
 
 export const viewport: Viewport = {

@@ -1,11 +1,11 @@
 import { site } from "./site";
 
 export const brand = {
-  metadataDescription: `${site.legalName} supplies petroleum products and is building digital and cybersecurity capabilities for industrial operators in Nigeria.`,
+  metadataDescription: `${site.legalName} builds technology products and information infrastructure for complex markets in Nigeria.`,
   mission:
-    "To support industrial progress through dependable energy supply and thoughtful technology, with integrity, accountability and attention to the needs of the people and businesses we serve.",
+    "To build and operate useful technology products and information infrastructure that help people understand complex markets, navigate decisions and connect with opportunities.",
   vision:
-    "A more resilient industrial future in which access to energy and useful information helps Nigerian businesses make confident decisions and grow.",
+    "A future in which accessible information and thoughtful technology help Nigerian markets work with greater clarity, connection and resilience.",
   values: [
     {
       name: "Reliability",
@@ -28,5 +28,5 @@ export const brand = {
         "Approach relationships, resources and the systems entrusted to us with care and a long-term perspective.",
     },
   ],
-  boilerplate: `${site.legalName} is a Nigerian energy and industrial technology company focused on petroleum product supply and the development of digital and cybersecurity capabilities for industrial operators. Its flagship, ${site.flagship.name}, ${site.flagship.status === "live" ? "is" : "is being developed as"} ${site.flagship.description}.`,
+  boilerplate: `${site.legalName} is a Nigerian technology company building and operating digital products and information infrastructure for complex markets. Its flagship, ${site.flagship.name}, ${site.flagship.status === "live" ? "is" : "is being developed as"} ${site.flagship.description}.`,
 } as const;

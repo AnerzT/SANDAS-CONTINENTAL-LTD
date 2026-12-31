@@ -4,7 +4,7 @@ export const faq = [
   {
     question: `What does ${site.displayName} do?`,
     answer:
-      "The company focuses on petroleum product supply and is developing digital and cybersecurity capabilities for industrial operators.",
+      "The company builds and operates technology products and information infrastructure for complex markets.",
   },
   {
     question: `What is ${site.flagship.name}?`,
@@ -21,6 +21,6 @@ export const faq = [
   {
     question: "Where can I find registration and tax details?",
     answer:
-      "The company's RC number and TIN have not been supplied for publication. Please contact the company for enquiries.",
+      "Registration and tax details can be requested from the company. RC and TIN values are published once verified.",
   },
 ] as const;

@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { site } from "@content/site";
@@ -24,16 +25,21 @@ export function SiteHeader() {
         </Container>
       </div>
       <div className="border-b border-white/10">
-        <Container className="flex min-h-20 items-center justify-between gap-6">
+        <Container className="flex min-h-20 items-center justify-between gap-3 sm:gap-6">
           <Link
             id="site-home"
             href="/"
             className="flex shrink-0 items-center gap-3"
             aria-label={`${site.displayName} home`}
           >
-            <span className="flex h-10 w-10 items-center justify-center border border-primary/50 font-serif text-3xl italic text-primary">
-              S
-            </span>
+            <Image
+              src={site.logo.src}
+              alt=""
+              width={52}
+              height={52}
+              priority
+              className="h-11 w-11 sm:h-[52px] sm:w-[52px]"
+            />
             <span className="text-xs font-semibold uppercase leading-relaxed tracking-[0.16em]">
               {site.wordmark.firstLine}
               <span className="block text-[9px] font-medium tracking-[0.2em] text-muted-foreground">
