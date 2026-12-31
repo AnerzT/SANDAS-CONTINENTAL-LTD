@@ -1,0 +1,59 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --background: 211.2 53.191% 9.216%;
+    --foreground: 210 30% 96%;
+    --card: 210.968 50.82% 11.961%;
+    --card-foreground: 210 30% 96%;
+    --primary: 156.316 47.899% 53.333%;
+    --primary-foreground: 211.2 53.191% 9.216%;
+    --secondary: 210.811 49.333% 14.706%;
+    --secondary-foreground: 210 30% 96%;
+    --muted: 210.811 49.333% 14.706%;
+    --muted-foreground: 215 20.225% 65.098%;
+    --accent: 210.811 49.333% 14.706%;
+    --accent-foreground: 210 30% 96%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 210 30% 96%;
+    --border: 211 30% 23%;
+    --input: 211 30% 23%;
+    --ring: 156.316 47.899% 53.333%;
+    --radius: 0.25rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-primary;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
