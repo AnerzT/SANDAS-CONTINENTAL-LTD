@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/shell/site-header";
 import { WhatsAppButton } from "@/components/shell/whatsapp-button";
 import { env } from "@/lib/env";
 import { createMetadata, organizationJsonLd, serializeJsonLd } from "@/lib/seo";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 import "./globals.css";
 
@@ -47,7 +48,10 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
-        <WhatsAppButton />
+        <WhatsAppButton
+          phone={site.contact.phone}
+          whatsappUrl={getWhatsAppUrl()}
+        />
       </body>
     </html>
   );

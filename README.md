@@ -158,6 +158,8 @@ the remaining navigation routes and the `/careers` link use minimal placeholder 
 `src/app/[section]`. Corporate social profiles
 remain empty until confirmed. The footer displays an RC number only when it is
 present and its `company-registration` compliance badge is verified.
+The floating contact icon opens options to call the corporate phone number or
+start a WhatsApp chat.
 
 The `/about` page reads company information, values, the founder profile and
 timeline from their centralized content files. Additional leadership profiles
