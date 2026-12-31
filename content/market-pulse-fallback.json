@@ -1,0 +1,44 @@
+{
+  "brent": {
+    "label": "Brent",
+    "unit": "USD per barrel",
+    "value": null,
+    "asOf": null,
+    "source": null
+  },
+  "wti": {
+    "label": "WTI",
+    "unit": "USD per barrel",
+    "value": null,
+    "asOf": null,
+    "source": null
+  },
+  "bonnyLight": {
+    "label": "Bonny Light",
+    "unit": "USD per barrel",
+    "value": null,
+    "asOf": null,
+    "source": null
+  },
+  "officialUsdNgn": {
+    "label": "Official USD/NGN",
+    "unit": "NGN per USD",
+    "value": null,
+    "asOf": null,
+    "source": null
+  },
+  "parallelUsdNgn": {
+    "label": "Parallel USD/NGN",
+    "unit": "NGN per USD",
+    "value": null,
+    "asOf": null,
+    "source": null
+  },
+  "dangotePms": {
+    "label": "Dangote PMS",
+    "unit": "NGN per litre",
+    "value": null,
+    "asOf": null,
+    "source": null
+  }
+}

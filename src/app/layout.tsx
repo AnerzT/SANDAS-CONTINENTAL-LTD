@@ -1,16 +1,15 @@
 import type { Metadata, Viewport } from "next";
 
+import { brand } from "@content/brand";
+import { site } from "@content/site";
 import { env } from "@/lib/env";
 
 import "./globals.css";
 
 export const metadata: Metadata = {
-  ...(env.NEXT_PUBLIC_SITE_URL && {
-    metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
-  }),
-  title: "Sandas Continental Ltd | Energy & Industrial Technology",
-  description:
-    "Sandas Continental Ltd supplies petroleum products and is building digital and cybersecurity capabilities for industrial operators in Nigeria.",
+  metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL ?? site.website),
+  title: `${site.legalName} | Energy & Industrial Technology`,
+  description: brand.metadataDescription,
 };
 
 export const viewport: Viewport = {

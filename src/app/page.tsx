@@ -5,6 +5,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+import { site } from "@content/site";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container, EditorialGrid } from "@/components/ui/container";
@@ -39,15 +40,15 @@ export default function Home() {
           <a
             href="#top"
             className="flex items-center gap-3"
-            aria-label="Sandas Continental home"
+            aria-label={`${site.displayName} home`}
           >
             <span className="flex h-10 w-10 items-center justify-center border border-primary/50 font-serif text-3xl italic text-primary">
               S
             </span>
             <span className="text-xs font-semibold uppercase leading-relaxed tracking-[0.16em]">
-              Sandas
+              {site.wordmark.firstLine}
               <span className="block text-[9px] font-medium tracking-[0.2em] text-muted-foreground">
-                Continental Ltd
+                {site.wordmark.secondLine}
               </span>
             </span>
           </a>
@@ -86,7 +87,7 @@ export default function Home() {
                 </h1>
                 <p className="mt-8 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
                   From petroleum supply to emerging digital and cybersecurity
-                  capabilities, Sandas Continental is focused on the essentials
+                  capabilities, {site.displayName} is focused on the essentials
                   that keep industry moving.
                 </p>
                 <div className="mt-10 flex flex-wrap items-center gap-5">
@@ -172,8 +173,9 @@ export default function Home() {
                 </p>
               </div>
               <Button asChild variant="outline">
-                <a href="mailto:sandascontinental@gmail.com">
-                  Contact Sandas <ArrowUpRight aria-hidden="true" size={17} />
+                <a href={`mailto:${site.contact.email}`}>
+                  Contact {site.wordmark.firstLine}{" "}
+                  <ArrowUpRight aria-hidden="true" size={17} />
                 </a>
               </Button>
             </div>
@@ -183,8 +185,12 @@ export default function Home() {
 
       <footer className="border-t border-white/10">
         <Container className="flex flex-col gap-3 py-7 text-xs text-muted-foreground sm:flex-row sm:justify-between">
-          <p>&copy; {new Date().getFullYear()} Sandas Continental Ltd.</p>
-          <p>Lagos, Nigeria &middot; Energy &amp; industrial technology</p>
+          <p>
+            &copy; {new Date().getFullYear()} {site.legalName}.
+          </p>
+          <p>
+            {site.contact.location} &middot; Energy &amp; industrial technology
+          </p>
         </Container>
       </footer>
     </>
