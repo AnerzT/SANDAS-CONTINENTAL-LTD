@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { brand } from "@content/brand";
 import { site } from "@content/site";
-import type { Product } from "@/lib/content/schemas";
+import type { Founder, Product } from "@/lib/content/schemas";
 
 export function canonicalUrl(pathname: string): string {
   if (
@@ -87,6 +87,23 @@ export function faqPageJsonLd(faq: Product["faq"]) {
       name: entry.question,
       acceptedAnswer: { "@type": "Answer", text: entry.answer },
     })),
+  };
+}
+
+export function founderPersonJsonLd(founder: Founder) {
+  if (founder.status !== "verified" || !founder.name) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: founder.name,
+    url: canonicalUrl("/founder"),
+    ...(founder.title && { jobTitle: founder.title }),
+    ...(founder.portraitImage && {
+      image: new URL(founder.portraitImage, site.website).href,
+    }),
+    ...(founder.socialLinks.length > 0 && {
+      sameAs: founder.socialLinks.map((link) => link.url),
+    }),
   };
 }
 

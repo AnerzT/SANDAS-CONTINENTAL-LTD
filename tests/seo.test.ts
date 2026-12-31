@@ -3,16 +3,22 @@ import path from "node:path";
 import test from "node:test";
 
 import { site } from "../content/site";
+import { founder } from "../content/founder";
 import manifest from "../src/app/manifest";
 import robots from "../src/app/robots";
 import sitemap from "../src/app/sitemap";
 import { readMdxCollection } from "../src/lib/content/mdx";
 import { getProducts } from "../src/lib/content/products";
-import { insightSchema, pressSchema } from "../src/lib/content/schemas";
+import {
+  founderSchema,
+  insightSchema,
+  pressSchema,
+} from "../src/lib/content/schemas";
 import {
   canonicalUrl,
   createMetadata,
   faqPageJsonLd,
+  founderPersonJsonLd,
   organizationJsonLd,
   productJsonLd,
   serializeJsonLd,
@@ -42,6 +48,45 @@ test("sitemap uses discovered products and supports discovered editorial content
   assert.ok(fixtureUrls.includes(`${site.website}/insights/sample-insight`));
   assert.ok(fixtureUrls.includes(`${site.website}/press/sample-release`));
   assert.equal(new Set(actualUrls).size, actualUrls.length);
+});
+
+test("founder Person data requires verified identity and only includes supplied details", () => {
+  const record = founderSchema.parse(founder);
+  assert.equal(founderPersonJsonLd(record), null);
+  assert.equal(founderPersonJsonLd({ ...record, name: "Test Name" }), null);
+  assert.equal(
+    founderPersonJsonLd({ ...record, status: "verified", name: null }),
+    null,
+  );
+  const person = founderPersonJsonLd({
+    ...record,
+    status: "verified",
+    name: "Test Name",
+    title: "Test Title",
+    portraitImage: "/portrait.png",
+    socialLinks: [{ label: "Test", url: "https://example.com/profile" }],
+  });
+  assert.deepEqual(person, {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Test Name",
+    url: `${site.website}/founder`,
+    jobTitle: "Test Title",
+    image: `${site.website}/portrait.png`,
+    sameAs: ["https://example.com/profile"],
+  });
+  const minimal = founderPersonJsonLd({
+    ...record,
+    status: "verified",
+    name: "Test Name",
+    title: null,
+    portraitImage: null,
+    socialLinks: [],
+  });
+  assert.ok(minimal);
+  assert.equal("jobTitle" in minimal, false);
+  assert.equal("image" in minimal, false);
+  assert.equal("sameAs" in minimal, false);
 });
 
 test("product and FAQ structured data reflect supplied content only", async () => {

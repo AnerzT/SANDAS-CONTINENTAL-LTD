@@ -1,33 +1,59 @@
 // TODO: replace with real founder content
+// Founder details are provisional pending verification.
 
 export const founder = {
   status: "provisional",
-  name: null as string | null,
-  title: null as string | null,
-  portraitImage: null as string | null,
-  portraitImageAlt: null as string | null,
+  name: "Anas Umar H Joda" as string | null,
+  title: "Founder, Sandas Continental Ltd" as string | null,
+  portraitImage: "/images/founder-portrait.webp" as string | null,
+  portraitImageAlt: "Portrait of Anas Umar H Joda" as string | null,
   heroVideo: null as string | null,
   shortBio:
-    "Provisional editorial placeholder: the founder's story will be shared here once verified information is available.",
+    "Anas Umar H Joda is the founder of Sandas Continental Ltd. His interests include cybersecurity, software development, AI and entrepreneurship. This profile is provisional pending verification.",
   longBio:
-    "Provisional editorial placeholder: this space is reserved for a verified account of the founder's background, perspective and relationship to Sandas Continental. No biography, qualifications or achievements have been supplied.",
+    "Anas Umar H Joda's experience spans production management, web development and cybersecurity. His interests include AI-driven security, financial technology and business innovation, as well as learning from and connecting with other professionals.\n\nHe worked in production management at YONKI Business Enterprises, undertook a web development internship at ShadowFox, and worked as a cybersecurity analyst with The Red Users. These biographical details and dates are provisional pending verification.",
   quote:
-    "Provisional editorial placeholder: a verified founder quotation will appear here.",
-  quoteAttribution: null as string | null,
+    "I'm a knowledge seeker, eager to connect with like-minded professionals and mentors to refine my strategies and grow as a tech entrepreneur.",
+  quoteAttribution: "Anas Umar H Joda" as string | null,
   journey: [
     {
       date: null as string | null,
-      title: "Provisional: the journey",
+      title: "Production management",
       description:
-        "A verified account of the founder's journey and its milestones is yet to be supplied.",
+        "2014-2018: Worked as a production manager at YONKI Business Enterprises, with responsibilities across production processes, resources, staff and operations.",
+      status: "provisional",
+    },
+    {
+      date: null as string | null,
+      title: "Web development",
+      description:
+        "2024: Undertook a web development internship at ShadowFox, involving front-end and back-end development and collaboration on projects.",
+      status: "provisional",
+    },
+    {
+      date: null as string | null,
+      title: "Cybersecurity",
+      description:
+        "2024-2025: Worked as a cybersecurity analyst with The Red Users, including threat detection, vulnerability analysis and security measures.",
       status: "provisional",
     },
   ],
   principles: [
     {
-      title: "Provisional: guiding principles",
+      title: "Critical thinking",
+      description: "His skills include critical thinking and problem-solving.",
+      status: "provisional",
+    },
+    {
+      title: "Learning and collaboration",
       description:
-        "The founder's own principles and perspective are yet to be confirmed.",
+        "He seeks to connect with other professionals and mentors while developing his ideas.",
+      status: "provisional",
+    },
+    {
+      title: "Security and innovation",
+      description:
+        "His stated interests include cybersecurity, AI-driven security and business innovation.",
       status: "provisional",
     },
   ],
@@ -35,8 +61,8 @@ export const founder = {
   pressMentions: [] as { title: string; publication: string; url: string }[],
   inHisOwnWords: [
     {
-      title: "Provisional: in his own words",
-      text: "A verified first-person contribution has not yet been supplied.",
+      title: "Areas of interest",
+      text: "I'm a cybersecurity and software development expert focused on AI-driven security, fintech, and business innovation.",
       status: "provisional",
     },
   ],

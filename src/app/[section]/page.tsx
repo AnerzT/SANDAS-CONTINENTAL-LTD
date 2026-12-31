@@ -11,7 +11,12 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return navigationItems
-    .filter((item) => item.href !== "/" && item.href !== "/products")
+    .filter(
+      (item) =>
+        item.href !== "/" &&
+        item.href !== "/products" &&
+        item.href !== "/founder",
+    )
     .map((item) => ({ section: item.href.slice(1) }));
 }
 

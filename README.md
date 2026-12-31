@@ -152,7 +152,14 @@ usage.
 
 The shared navigation lives in `src/lib/navigation.ts`. Apart from the dedicated
 products route, non-home routes currently have minimal placeholder pages in
-`src/app/[section]`; replace these with dedicated routes as their content is
-built. Corporate social profiles
+`src/app/[section]`, except for the dedicated founder page; replace these with
+dedicated routes as their content is built. Corporate social profiles
 remain empty until confirmed. The footer displays an RC number only when it is
 present and its `company-registration` compliance badge is verified.
+
+The founder page reads its biography, quotation, portrait, optional video and
+other editorial details exclusively from `content/founder.ts`. The current
+record is provisional. Update its status to `verified` only after all supplied
+identity details, portrait and social links have been verified; Person
+structured data is omitted until the record is verified and has a name.
+Background video is optional, can be paused and is disabled for reduced motion.
