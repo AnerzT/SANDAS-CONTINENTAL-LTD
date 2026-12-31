@@ -114,6 +114,14 @@ paths are root-relative or HTTP(S) URLs. See the example entry for the complete
 shape. The example is illustrative, not an announced product. Schemas for the
 other content types are exported from the same module.
 
+The homepage reads the sorted product collection and uses the configured
+flagship slug for its spotlight. Its feature grid and screenshot presentation
+come from that product's frontmatter; when no screenshots are supplied, it
+shows a placeholder rather than a mock interface. The insights teaser is
+hidden until insights exist and then shows up to three, newest first. Company
+values, compliance information and the provisional founder teaser come from
+their centralized content files.
+
 For content-file bodies, use `SafeMdx` from
 `src/components/content/safe-mdx.tsx` or `renderSafeMdx()` from
 `src/lib/content/render-mdx.ts`. This deliberately supports the Markdown subset

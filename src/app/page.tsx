@@ -1,107 +1,42 @@
-import { ArrowUpRight, Droplets, ShieldCheck } from "lucide-react";
-
-import { site } from "@content/site";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Container, EditorialGrid } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { HomeHero } from "@/features/home/components/hero";
+import {
+  CompanySections,
+  InsightsSection,
+  PartnershipSection,
+  PositioningStrip,
+} from "@/features/home/components/company-sections";
+import {
+  FlagshipSection,
+  ProductsSection,
+} from "@/features/home/components/product-sections";
 import { MarketPulse } from "@/features/market-pulse/components/market-pulse";
+import { site } from "@content/site";
+import { getInsights } from "@/lib/content/editorial";
+import { getProducts } from "@/lib/content/products";
 
-const divisions = [
-  {
-    number: "01",
-    icon: Droplets,
-    title: "Petroleum supply",
-    description:
-      "Petroleum products for the industrial operations, fleets and facilities that keep business moving.",
-    detail: "DPK / AGO / PMS / LPG",
-  },
-  {
-    number: "02",
-    icon: ShieldCheck,
-    title: "Digital & cybersecurity",
-    description:
-      "Building digital and security capabilities for the systems behind industrial and oil & gas operations.",
-    detail: "Industrial technology / Security",
-  },
-];
+export default async function Home() {
+  const [products, insights] = await Promise.all([
+    getProducts(),
+    getInsights(),
+  ]);
+  const flagship = products.find(
+    ({ data }) => data.slug === site.flagship.slug,
+  );
 
-export default function Home() {
+  if (!flagship) {
+    throw new Error(`Flagship product "${site.flagship.slug}" was not found.`);
+  }
+
   return (
     <>
       <HomeHero />
+      <PositioningStrip />
       <MarketPulse />
-
-      <section
-        id="divisions"
-        className="scroll-mt-8 border-y border-white/10 bg-surface"
-      >
-        <Container className="py-section">
-          <SectionHeading
-            eyebrow="Our focus / 01"
-            title={
-              <>
-                Two disciplines. <span className="italic">One commitment.</span>
-              </>
-            }
-            description="Grounded in energy supply and looking ahead to the digital systems that support modern industry."
-          />
-          <EditorialGrid className="mt-14">
-            {divisions.map(
-              ({ number, icon: Icon, title, description, detail }) => (
-                <Card
-                  as="article"
-                  key={number}
-                  className="col-span-12 p-8 sm:p-10 md:col-span-6"
-                >
-                  <div className="flex items-start justify-between">
-                    <Icon
-                      aria-hidden="true"
-                      size={28}
-                      strokeWidth={1.4}
-                      className="text-primary"
-                    />
-                    <span className="text-xs tracking-widest text-muted-foreground">
-                      {number}
-                    </span>
-                  </div>
-                  <h3 className="mt-12 font-serif text-editorial">{title}</h3>
-                  <p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground">
-                    {description}
-                  </p>
-                  <p className="mt-8 border-t border-white/10 pt-5 text-[10px] font-medium uppercase tracking-[0.14em] text-primary">
-                    {detail}
-                  </p>
-                </Card>
-              ),
-            )}
-          </EditorialGrid>
-        </Container>
-      </section>
-
-      <section id="contact" className="scroll-mt-8">
-        <Container className="py-section">
-          <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
-            <div>
-              <Eyebrow className="mb-5">Start a conversation / 02</Eyebrow>
-              <h2 className="font-serif text-section">
-                Let&apos;s get to <span className="italic">work.</span>
-              </h2>
-              <p className="mt-4 text-muted-foreground">
-                Tell us what your operation needs.
-              </p>
-            </div>
-            <Button asChild variant="outline">
-              <a href={`mailto:${site.contact.email}`}>
-                Contact {site.wordmark.firstLine}{" "}
-                <ArrowUpRight aria-hidden="true" size={17} />
-              </a>
-            </Button>
-          </div>
-        </Container>
-      </section>
+      <ProductsSection products={products.map(({ data }) => data)} />
+      <FlagshipSection product={flagship.data} />
+      <CompanySections />
+      <InsightsSection insights={insights.map(({ data }) => data)} />
+      <PartnershipSection />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
 import { ContentPage } from "@/components/content/content-page";
-import { StatusBadge } from "@/components/ui/status-badge";
+import { ProductStatusBadge } from "@/components/ui/status-badge";
 import { getProductBySlug, getProducts } from "@/lib/content/products";
 import { createMetadata } from "@/lib/seo";
 
@@ -34,18 +34,13 @@ export default async function ProductPage({
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) notFound();
-  const badgeStatus = {
-    live: "available",
-    in_development: "in-development",
-    coming_soon: "coming-soon",
-  } as const;
   return (
     <ContentPage
       eyebrow={product.data.category}
       title={product.data.name}
       description={product.data.shortDescription}
       body={product.body}
-      badge={<StatusBadge status={badgeStatus[product.data.status]} />}
+      badge={<ProductStatusBadge status={product.data.status} />}
     />
   );
 }

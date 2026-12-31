@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from "react";
 import { cva } from "class-variance-authority";
 
+import type { Product } from "@/lib/content/schemas";
 import { cn } from "@/lib/utils";
 
 const statusBadgeVariants = cva(
@@ -42,4 +43,14 @@ export function StatusBadge({ className, status, ...props }: StatusBadgeProps) {
       {statusLabels[status]}
     </span>
   );
+}
+
+const productBadgeStatus = {
+  live: "available",
+  in_development: "in-development",
+  coming_soon: "coming-soon",
+} as const;
+
+export function ProductStatusBadge({ status }: { status: Product["status"] }) {
+  return <StatusBadge status={productBadgeStatus[status]} />;
 }

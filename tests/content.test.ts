@@ -40,6 +40,15 @@ test("both products are discovered, validated and sorted by featured status", as
   assert.equal(fuelIq.data.slug, site.flagship.slug);
   assert.equal(fuelIq.data.name, site.flagship.name);
   assert.equal(fuelIq.data.externalUrl, site.flagship.website);
+  assert.deepEqual(
+    fuelIq.data.keyFeatures.map((feature) => feature.title),
+    [
+      "Live downstream market intelligence",
+      "Facility and depot discovery",
+      "Crude and foreign exchange benchmarks",
+      "Refinery and vessel intelligence",
+    ],
+  );
   assert.equal(example.data.status, "coming_soon");
   assert.ok(products.indexOf(fuelIq) < products.indexOf(example));
   assert.ok(
