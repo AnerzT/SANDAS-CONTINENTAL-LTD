@@ -37,6 +37,7 @@ test("both products are discovered, validated and sorted by featured status", as
   assert.ok(example);
   assert.equal(fuelIq.data.status, "live");
   assert.equal(fuelIq.data.featured, true);
+  assert.equal(fuelIq.data.slug, site.flagship.slug);
   assert.equal(fuelIq.data.name, site.flagship.name);
   assert.equal(fuelIq.data.externalUrl, site.flagship.website);
   assert.equal(example.data.status, "coming_soon");

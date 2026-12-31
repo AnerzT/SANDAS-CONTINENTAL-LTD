@@ -127,6 +127,7 @@ export const siteSchema = z
     socialLinks: z.array(socialLinkSchema),
     flagship: z
       .object({
+        slug: slugSchema,
         name: text,
         website: webUrl,
         description: text,

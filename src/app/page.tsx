@@ -1,9 +1,4 @@
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  Droplets,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowUpRight, Droplets, ShieldCheck } from "lucide-react";
 
 import { site } from "@content/site";
 import { Button } from "@/components/ui/button";
@@ -11,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Container, EditorialGrid } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { HeroArt } from "@/features/home/components/hero-art";
+import { HomeHero } from "@/features/home/components/hero";
 
 const divisions = [
   {
@@ -35,47 +30,7 @@ const divisions = [
 export default function Home() {
   return (
     <>
-      <section>
-        <Container className="py-section-large">
-          <EditorialGrid className="items-center gap-y-12">
-            <div className="col-span-12 lg:col-span-7">
-              <Eyebrow className="mb-8">
-                <span className="h-px w-8 bg-primary" />
-                Energy &amp; industrial technology
-              </Eyebrow>
-              <h1 className="max-w-3xl font-serif text-display">
-                Powering industry.
-                <br />
-                <span className="italic text-primary">
-                  Building resilience.
-                </span>
-              </h1>
-              <p className="mt-8 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
-                From petroleum supply to emerging digital and cybersecurity
-                capabilities, {site.displayName} is focused on the essentials
-                that keep industry moving.
-              </p>
-              <div className="mt-10 flex flex-wrap items-center gap-5">
-                <Button asChild>
-                  <a href="#divisions">
-                    Explore our work{" "}
-                    <ArrowDownRight aria-hidden="true" size={17} />
-                  </a>
-                </Button>
-                <a
-                  href="#contact"
-                  className="text-sm font-medium text-foreground transition-colors hover:text-primary"
-                >
-                  Contact us <span aria-hidden="true">&rarr;</span>
-                </a>
-              </div>
-            </div>
-            <div className="col-span-12 lg:col-span-5">
-              <HeroArt />
-            </div>
-          </EditorialGrid>
-        </Container>
-      </section>
+      <HomeHero />
 
       <section
         id="divisions"

@@ -50,6 +50,7 @@ export const site = {
   ] as ComplianceBadge[],
   socialLinks: [] as { label: string; url: string }[],
   flagship: {
+    slug: "fueliq-ng",
     name: "FuelIQ NG",
     website: "https://fueliq.ng",
     description: "Nigeria's Live Fuel Intelligence & Market Network",
