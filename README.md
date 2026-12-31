@@ -122,6 +122,12 @@ hidden until insights exist and then shows up to three, newest first. Company
 values, compliance information and the provisional founder teaser come from
 their centralized content files.
 
+The `/products` portfolio uses the same discovered, featured-first collection.
+Category and status filters are derived from its frontmatter. Comparison is
+optional, retains selections when filters change, and uses each product's
+status and key features. Product logos and hero images appear only when
+provided; otherwise the portfolio displays an imagery placeholder.
+
 For content-file bodies, use `SafeMdx` from
 `src/components/content/safe-mdx.tsx` or `renderSafeMdx()` from
 `src/lib/content/render-mdx.ts`. This deliberately supports the Markdown subset
@@ -137,8 +143,9 @@ motion respected on the homepage. No database or application backend is included
 See [the design system](docs/DESIGN_SYSTEM.md) for visual tokens and component
 usage.
 
-The shared navigation lives in `src/lib/navigation.ts`. Its non-home routes
-currently have minimal placeholder pages in `src/app/[section]`; replace these
-with dedicated routes as their content is built. Corporate social profiles
+The shared navigation lives in `src/lib/navigation.ts`. Apart from the dedicated
+products route, non-home routes currently have minimal placeholder pages in
+`src/app/[section]`; replace these with dedicated routes as their content is
+built. Corporate social profiles
 remain empty until confirmed. The footer displays an RC number only when it is
 present and its `company-registration` compliance badge is verified.

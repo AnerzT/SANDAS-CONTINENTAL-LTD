@@ -51,6 +51,10 @@ const productBadgeStatus = {
   coming_soon: "coming-soon",
 } as const;
 
+export function getProductStatusLabel(status: Product["status"]) {
+  return statusLabels[productBadgeStatus[status]];
+}
+
 export function ProductStatusBadge({ status }: { status: Product["status"] }) {
   return <StatusBadge status={productBadgeStatus[status]} />;
 }
