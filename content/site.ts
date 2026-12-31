@@ -1,10 +1,12 @@
 export type ComplianceBadge =
   | {
+      id: string;
       label: string;
       status: "pending" | "informational";
       description: string;
     }
   | {
+      id: string;
       label: string;
       status: "verified";
       description: string;
@@ -30,16 +32,19 @@ export const site = {
   },
   complianceBadges: [
     {
+      id: "company-registration",
       label: "Company registration",
       status: "informational",
       description: "RC number not supplied.",
     },
     {
+      id: "tax-identification",
       label: "Tax identification",
       status: "informational",
       description: "TIN not supplied.",
     },
-  ] satisfies ComplianceBadge[],
+  ] as ComplianceBadge[],
+  socialLinks: [] as { label: string; url: string }[],
   flagship: {
     name: "FuelIQ NG",
     website: "https://fueliq.ng",

@@ -42,6 +42,7 @@ pnpm start
 
 - `src/app`: App Router routes, metadata, and global styles.
 - `src/features`: feature-specific components and future feature modules.
+- `src/components/shell`: shared navigation, footer and contact shortcut.
 - `src/components/ui`: shared shadcn/ui-compatible components.
 - `src/lib`: shared utilities and environment validation.
 - `src/mdx-components.tsx`: MDX component configuration.
@@ -86,3 +87,9 @@ for future editorial pages. Framer Motion is available for motion, with reduced
 motion respected on the homepage. No database or application backend is included.
 See [the design system](docs/DESIGN_SYSTEM.md) for visual tokens and component
 usage.
+
+The shared navigation lives in `src/lib/navigation.ts`. Its non-home routes
+currently have minimal placeholder pages in `src/app/[section]`; replace these
+with dedicated routes as their content is built. Corporate social profiles
+remain empty until confirmed. The footer displays an RC number only when it is
+present and its `company-registration` compliance badge is verified.

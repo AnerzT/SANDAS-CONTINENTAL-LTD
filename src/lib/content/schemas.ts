@@ -77,10 +77,16 @@ export const productSchema = z
 
 const complianceBadgeSchema = z.discriminatedUnion("status", [
   z
-    .object({ label: text, status: z.literal("pending"), description: text })
+    .object({
+      id: slugSchema,
+      label: text,
+      status: z.literal("pending"),
+      description: text,
+    })
     .strict(),
   z
     .object({
+      id: slugSchema,
       label: text,
       status: z.literal("informational"),
       description: text,
@@ -88,6 +94,7 @@ const complianceBadgeSchema = z.discriminatedUnion("status", [
     .strict(),
   z
     .object({
+      id: slugSchema,
       label: text,
       status: z.literal("verified"),
       description: text,
@@ -109,6 +116,7 @@ export const siteSchema = z
       .object({ rc: text.nullable(), tin: text.nullable() })
       .strict(),
     complianceBadges: z.array(complianceBadgeSchema),
+    socialLinks: z.array(socialLinkSchema),
     flagship: z
       .object({
         name: text,
