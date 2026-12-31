@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { navigationItems } from "@/lib/navigation";
+import { createMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -12,6 +13,19 @@ export function generateStaticParams() {
   return navigationItems
     .filter((item) => item.href !== "/")
     .map((item) => ({ section: item.href.slice(1) }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ section: string }>;
+}) {
+  const { section } = await params;
+  const item = navigationItems.find(
+    (entry) => entry.href !== "/" && entry.href === `/${section}`,
+  );
+  if (!item) notFound();
+  return createMetadata({ path: item.href, title: item.label });
 }
 
 export default async function SectionPage({

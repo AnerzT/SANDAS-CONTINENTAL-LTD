@@ -21,6 +21,10 @@ export const site = {
     secondLine: "Continental Ltd",
   },
   website: "https://sandascontinental.com",
+  logo: {
+    src: "/brand/sandas-mark.svg",
+    alt: "Sandas Continental mark",
+  },
   contact: {
     email: "sandascontinental@gmail.com",
     phone: "08034632200",

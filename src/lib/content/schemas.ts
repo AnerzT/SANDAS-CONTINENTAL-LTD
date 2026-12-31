@@ -109,6 +109,14 @@ export const siteSchema = z
     displayName: text,
     wordmark: z.object({ firstLine: text, secondLine: text }).strict(),
     website: webUrl,
+    logo: z
+      .object({
+        src: z
+          .string()
+          .regex(/^\/(?!\/)[^\s]*$/, "Must be a local absolute path"),
+        alt: text,
+      })
+      .strict(),
     contact: z
       .object({ email: z.string().email(), phone: text, location: text })
       .strict(),
