@@ -12,7 +12,9 @@ import { insightSchema, pressSchema } from "../src/lib/content/schemas";
 import {
   canonicalUrl,
   createMetadata,
+  faqPageJsonLd,
   organizationJsonLd,
+  productJsonLd,
   serializeJsonLd,
 } from "../src/lib/seo";
 import { buildSitemap } from "../src/lib/sitemap";
@@ -40,6 +42,40 @@ test("sitemap uses discovered products and supports discovered editorial content
   assert.ok(fixtureUrls.includes(`${site.website}/insights/sample-insight`));
   assert.ok(fixtureUrls.includes(`${site.website}/press/sample-release`));
   assert.equal(new Set(actualUrls).size, actualUrls.length);
+});
+
+test("product and FAQ structured data reflect supplied content only", async () => {
+  const product = (await getProducts())[0].data;
+  const data = productJsonLd(product);
+  assert.equal(data.name, product.name);
+  assert.equal(data.url, `${site.website}/products/${product.slug}`);
+  assert.equal(data.brand.name, site.legalName);
+  assert.equal("offers" in data, false);
+  assert.equal("image" in data, product.heroImage !== null);
+  assert.equal(faqPageJsonLd([]), null);
+  const faq = faqPageJsonLd([{ question: "Why?", answer: "</script>Answer" }]);
+  assert.ok(faq);
+  assert.equal(faq.mainEntity[0].acceptedAnswer.text, "</script>Answer");
+  assert.ok(!serializeJsonLd(faq).includes("<"));
+
+  const imageProduct = { ...product, heroImage: "/product-image.png" };
+  assert.equal(
+    productJsonLd(imageProduct).image,
+    `${site.website}/product-image.png`,
+  );
+  const metadata = createMetadata({
+    path: `/products/${product.slug}`,
+    title: product.name,
+    description: product.shortDescription,
+    image: { src: "/product-image.png", alt: "Product image" },
+  });
+  assert.equal(
+    metadata.alternates?.canonical,
+    `${site.website}/products/${product.slug}`,
+  );
+  assert.deepEqual(metadata.openGraph?.images, [
+    { url: `${site.website}/product-image.png`, alt: "Product image" },
+  ]);
 });
 
 test("metadata, robots and manifest use the corporate origin", () => {

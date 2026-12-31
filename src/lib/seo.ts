@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { brand } from "@content/brand";
 import { site } from "@content/site";
+import type { Product } from "@/lib/content/schemas";
 
 export function canonicalUrl(pathname: string): string {
   if (
@@ -24,16 +25,20 @@ export function createMetadata({
   path = "/",
   title,
   description = brand.metadataDescription,
+  image,
 }: {
   path?: string;
   title?: string;
   description?: string;
+  image?: { src: string; alt: string };
 } = {}): Metadata {
   const fullTitle = title
     ? `${title} | ${site.legalName}`
     : `${site.legalName} | Energy & Industrial Technology`;
   const url = canonicalUrl(path);
-  const image = canonicalUrl("/social-card");
+  const imageUrl = image
+    ? new URL(image.src, site.website).href
+    : canonicalUrl("/social-card");
 
   return {
     title: fullTitle,
@@ -45,14 +50,43 @@ export function createMetadata({
       siteName: site.legalName,
       title: fullTitle,
       description,
-      images: [{ url: image, width: 1200, height: 630, alt: site.logo.alt }],
+      images: image
+        ? [{ url: imageUrl, alt: image.alt }]
+        : [{ url: imageUrl, width: 1200, height: 630, alt: site.logo.alt }],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [image],
+      images: [imageUrl],
     },
+  };
+}
+
+export function productJsonLd(product: Product) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.shortDescription,
+    url: canonicalUrl(`/products/${product.slug}`),
+    brand: { "@type": "Organization", name: site.legalName, url: site.website },
+    ...(product.heroImage && {
+      image: new URL(product.heroImage, site.website).href,
+    }),
+  };
+}
+
+export function faqPageJsonLd(faq: Product["faq"]) {
+  if (!faq.length) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((entry) => ({
+      "@type": "Question",
+      name: entry.question,
+      acceptedAnswer: { "@type": "Answer", text: entry.answer },
+    })),
   };
 }
 

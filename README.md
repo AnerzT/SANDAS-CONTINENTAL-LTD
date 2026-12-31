@@ -128,6 +128,13 @@ optional, retains selections when filters change, and uses each product's
 status and key features. Product logos and hero images appear only when
 provided; otherwise the portfolio displays an imagery placeholder.
 
+Product detail routes are generated for every discovered entry. They render
+the product's sanitized MDX body and only show feature, screenshot, changelog
+and FAQ sections when their frontmatter lists contain entries. Product and,
+when applicable, FAQ structured data use the same validated content. Related
+products prefer the same category, then featured products. Product status does
+not remove a URL from indexing.
+
 For content-file bodies, use `SafeMdx` from
 `src/components/content/safe-mdx.tsx` or `renderSafeMdx()` from
 `src/lib/content/render-mdx.ts`. This deliberately supports the Markdown subset
